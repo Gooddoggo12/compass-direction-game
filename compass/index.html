@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compass Direction Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Player Selection Screen -->
+    <div class="player-selection-screen" id="playerSelectionScreen">
+        <div class="selection-container">
+            <h1>🧭 Compass Direction Game</h1>
+            <p>Choose game mode:</p>
+            <div class="selection-buttons">
+                <button class="btn selection-btn" data-players="1">1 Player</button>
+                <button class="btn selection-btn" data-players="2">2 Players</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="game-layout">
+            <!-- Left Column: Compass -->
+            <div class="compass-column">
+                <div class="compass-container" id="compassContainer">
+                    <div class="compass-circle" id="compassCircle">
+                        <!-- Directions will be generated here -->
+                    </div>
+                    <div class="compass-center"></div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Game Info -->
+            <div class="info-column">
+                <div class="game-header">
+                    <h1>🧭 Compass Direction Game</h1>
+                    <div class="round-info">
+                        Round: <span id="roundNumber">1</span> / 10
+                    </div>
+                </div>
+                
+                <div class="players-info">
+                    <div class="player player-1 active" id="player1">
+                        <div class="player-name">Player 1</div>
+                        <div class="player-score" id="score1">0</div>
+                        <div class="player-turn-indicator" id="turn1">Your Turn!</div>
+                    </div>
+                    <div class="player player-2" id="player2" style="display: none;">
+                        <div class="player-name">Player 2</div>
+                        <div class="player-score" id="score2">0</div>
+                        <div class="player-turn-indicator" id="turn2"></div>
+                    </div>
+                </div>
+                
+                <div class="game-info">
+                    <div class="target-direction" id="targetDirection">
+                        Find: <span id="targetText">Loading...</span>
+                    </div>
+                    <div class="timer" id="timer">
+                        Time: <span id="timeElapsed">0.0</span>s
+                    </div>
+                    <div class="available-points" id="availablePoints">
+                        Available: <span id="pointsAvailable">600</span> pts
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button id="newRoundBtn" class="btn">New Round</button>
+                    <button id="resetGameBtn" class="btn">Reset Game</button>
+                </div>
+                
+                <div class="instructions">
+                    <p>Click on the compass direction that matches the target. Faster answers earn more points!</p>
+                    <p>You start with 600 points. Points decrease as time passes!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
